@@ -1,127 +1,59 @@
-WORKSPACE LAUNCHER
+<p align="center"><img src="docs/cover.svg" alt="JARVIS · Lanzador de espacios de trabajo" width="880"></p>
 
-Lanzador automático de entorno de trabajo para Windows. Inicia aplicaciones, navegadores y terminales configurados, ubicándolos en los monitores seleccionados — todo con un solo gesto.
+# JARVIS / Workspace Launcher
 
-MÉTODOS DE LANZAMIENTO:
-- Doble aplauso (detección de sonido con red neuronal PANNs CNN14)
-- Comando de voz (reconocimiento de voz sin conexión vía Vosk)
-- Atajo de teclado (ej. Win+Shift+W)
-- Icono en la bandeja del sistema
+Abrí tus apps, navegador y terminales de Windows en el monitor que elegiste. Armá un perfil para cada espacio de trabajo y lanzalo con **dos aplausos**, **un comando de voz**, **un atajo** o desde **la bandeja del sistema**.
 
-----------------------------------------------------------------------
-CARACTERÍSTICAS
-----------------------------------------------------------------------
-- Perfiles: prepara diferentes conjuntos de aplicaciones (ej. "Trabajo", "Casa", "Proyecto X") y cambia entre ellos.
-- Posicionamiento de ventanas: asigna aplicaciones a monitores específicos, mitades de pantalla (izquierda/derecha) y capas (superpuesta / de fondo).
-- Lanzamiento inteligente: detecta aplicaciones en ejecución y simplemente las reposiciona en lugar de iniciarlas de nuevo.
-- Reconocimiento de sonido: la red neuronal PANNs CNN14 clasifica sonidos (aplausos, chasquidos, silbidos, golpes y más).
-- Comando de voz: sin conexión, sin datos enviados a la nube (modelo Vosk).
-- Soporte UWP: detecta e inicia automáticamente aplicaciones de Microsoft Store (Teams, Spotify, etc.).
-- GUI de Configuración: editor gráfico para perfiles, aplicaciones y ajustes (customtkinter).
-- Inicio automático: inicio opcional al arrancar Windows.
+## Qué hace
 
-----------------------------------------------------------------------
-REQUISITOS
-----------------------------------------------------------------------
-- Windows 10/11
-- Python 3.10+ (para ejecutar desde el código fuente)
-- Micrófono (para detección de aplausos y comandos de voz)
-- Opcional: Git Bash, AutoHotkey v2
+| Función | Qué podés configurar |
+| :--- | :--- |
+| Perfiles | Un conjunto de apps y terminales para cada proyecto. |
+| Ventanas | Monitor, pantalla completa o media pantalla, orden y capa. |
+| Lanzamiento | Reutiliza ventanas abiertas cuando puede, en vez de abrir copias. |
+| Sonido y voz | Detección con PANNs y reconocimiento local con Vosk; hay activadores independientes. |
+| Inicio automático | Activación opcional cuando arranca Windows. |
 
-----------------------------------------------------------------------
-INSTALACIÓN
-----------------------------------------------------------------------
-OPCIÓN A: Desde el código fuente (recomendado para desarrolladores)
+## Arranque rápido
 
-  git clone https://github.com/YOUR-USER/workspace-launcher.git
-  cd workspace-launcher
-  pip install -r requirements.txt
-  python config_gui.py
-  python workspace.py
+**Requisitos:** Windows 10/11 y Python 3.10 o posterior. El micrófono es para los modos de aplauso y voz.
 
-OPCIÓN B: .exe compilado
+```powershell
+git clone https://github.com/zonfriq/JARVIS.git
+cd JARVIS
+python -m pip install -r requirements.txt
+python config_gui.py
+python workspace.py
+```
 
-  build.bat
+En el editor, agregá las apps y terminales al perfil y elegí su monitor y posición. Podés iniciar el perfil desde la bandeja aunque no uses el micrófono. Si usás Vosk, seleccioná un modelo que corresponda al idioma del comando.
 
-  (Salida en la carpeta dist/: WorkspaceLauncher.exe y workspace-config.json. Copia ambos a cualquier computadora, no requiere Python).
+## Archivos principales
 
-----------------------------------------------------------------------
-USO
-----------------------------------------------------------------------
-1. CONFIGURACIÓN (GUI)
-Ejecuta: python config_gui.py (o WorkspaceConfig.exe)
+- [`config_gui.py`](./config_gui.py): editor de perfiles, aplicaciones y disparadores.
+- [`workspace.py`](./workspace.py): lanzador y control desde la bandeja.
+- [`workspace-config.example.json`](./workspace-config.example.json): punto de partida para configurar un perfil.
+- [`build.bat`](./build.bat): genera `dist/WorkspaceLauncher.exe` con PyInstaller y copia la configuración. Probá primero el flujo desde Python.
 
-Pestañas:
-- Apps: añade aplicaciones instaladas o busca el .exe.
-- Terminals: añade terminales (Git Bash, PowerShell, CMD) con comandos.
-- Settings: sensibilidad del micrófono, atajos, sonido activador, voz.
+### Configuración avanzada
 
-Opciones por aplicación/terminal:
-- Pantalla: Número de monitor (1, 2, 3...)
-- Posición: 'full' (completa), 'left' (mitad izquierda), 'right' (mitad derecha)
-- Capa: 'Normal', 'On top' (Superpuesta), 'Behind' (De fondo)
-- Orden: Prioridad de lanzamiento (mayor = más temprano)
-- Minimizar: Iniciar minimizado
+<details>
+<summary>Opciones de sonido, posición y scripts alternativos</summary>
 
-2. EJECUTAR EL LANZADOR
-Ejecuta: python workspace.py (o WorkspaceLauncher.exe)
+| Clave | Para qué sirve |
+| :--- | :--- |
+| `czulosc_klasniecia` | Umbral de volumen del micrófono. |
+| `zdarzenie_dzwiekowe`, `liczba_zdarzen` | Tipo de sonido y cuántas veces debe repetirse. |
+| `cooldown`, `czulosc_nn` | Tiempo entre detecciones y umbral de confianza de la red. |
+| `hotkey` | Atajo para iniciar el perfil. |
+| `slowa_kluczowe`, `jezyk_mowy` | Palabras activadoras e idioma del reconocimiento. |
 
-La aplicación inicia en la bandeja, carga el modelo de sonido, escucha el micrófono y activa el perfil tras detectar el aplauso/comando.
+Las posiciones son `full`, `left` y `right`; la capa puede ser normal, superior o de fondo. Desde la bandeja también podés detener el espacio de trabajo y abrir la configuración.
 
-3. ACTIVACIÓN DEL ESPACIO DE TRABAJO
-- Aplauso: 2x aplausos con las manos (por defecto)
-- Atajo de teclado: Win+Shift+W (por defecto)
-- Comando de voz: Establecido en configuración (ej. "launch")
-- Icono de la bandeja: Clic derecho > "Launch: [perfil]"
+Para disparadores separados, consultá [`clap-trigger.py`](./clap-trigger.py) y [`voice-trigger.py`](./voice-trigger.py). Hay alternativas de automatización en [PowerShell](./workspace-launcher.ps1) y [AutoHotkey](./workspace-hotkey.ahk).
 
-4. MENÚ DE LA BANDEJA (Clic derecho)
-- Launch: [perfil]: inicia el perfil seleccionado.
-- Close workspace: cierra todos los procesos iniciados.
-- Configuration: abre la GUI de configuración.
-- Quit: cierra Workspace Launcher.
+</details>
 
-----------------------------------------------------------------------
-CONFIGURACIÓN (JSON)
-----------------------------------------------------------------------
-El archivo workspace-config.json es creado por la GUI. 
+## Licencia
 
-Opciones principales:
-- czulosc_klasniecia: Umbral de volumen del micrófono en dB (40-95)
-- hotkey: Atajo de teclado (ej. Win+Shift+W)
-- zdarzenie_dzwiekowe: Tipo de sonido (Clapping, Whistling, Knock, etc.)
-- liczba_zdarzen: Cuántas veces repetir el sonido (1-3)
-- cooldown: Pausa entre lanzamientos en segundos (0-30)
-- czulosc_nn: Umbral de confianza de red neuronal (menor = más sensible)
-- slowa_kluczowe: Comandos de voz separados por comas
-- jezyk_mowy: Idioma de reconocimiento ('pl' o 'en')
-
-----------------------------------------------------------------------
-SCRIPTS ADICIONALES
-----------------------------------------------------------------------
-- clap-trigger.py: Activador de aplauso independiente (sin red neuronal)
-- voice-trigger.py: Activador de voz independiente (Google Speech)
-- workspace-launcher.ps1: Lanzador de PowerShell
-- workspace-hotkey.ahk: Atajos de AutoHotkey v2
-- create-shortcut.vbs: Crea acceso directo de inicio
-- build.bat: Compila .exe usando PyInstaller
-
-EJEMPLO ACTIVADOR DE APLAUSO:
-  python clap-trigger.py
-  python clap-trigger.py --calibrate
-  python clap-trigger.py --threshold 65 --profile praca --debug
-
-----------------------------------------------------------------------
-COMPILACIÓN DE .exe
-----------------------------------------------------------------------
-Usando PyInstaller directamente:
-  pip install pyinstaller
-  pyinstaller --onefile --name WorkspaceLauncher --console workspace.py
-  pyinstaller --onefile --name WorkspaceConfig --windowed config_gui.py
-
-O usando el script:
-  build.bat
-
-----------------------------------------------------------------------
-LICENCIA
-----------------------------------------------------------------------
-MIT
+El README original indicaba MIT. No hay un archivo `LICENSE` independiente en este repositorio.
