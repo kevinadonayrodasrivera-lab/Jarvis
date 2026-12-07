@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/cover.svg" alt="JARVIS · Lanzador de espacios de trabajo" width="880"></p>
+<p align="center"><img src="docs/cover.webp" alt="JARVIS · Lanzador de espacios de trabajo" width="880"></p>
 
 # JARVIS / Workspace Launcher
 
