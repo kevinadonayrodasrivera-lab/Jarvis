@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" role="img" aria-labelledby="title"><title id="title">JARVIS — Tu escritorio en un gesto</title>
+<defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.8" fill="#bdb9c3"/></pattern><pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0v7" stroke="#817c87" stroke-width="1.3"/></pattern></defs>
+<rect width="880" height="218" rx="12" fill="#111014"/><path d="M576 1H867a12 12 0 0 1 12 12v192a12 12 0 0 1-12 12H525l61-93-36-25Z" fill="#1c1920"/><path d="M623 1h255v217H561l63-104-25-23Z" fill="url(#dots)" opacity=".22"/><path d="m854 1-91 217h117V1Z" fill="url(#lines)" opacity=".45"/>
+<rect x="11.5" y="11.5" width="857" height="195" rx="3" fill="none" stroke="#625b6a"/><path d="M12 36V12h33m790 194h33v-25" stroke="#b9c9e0" stroke-width="2" fill="none"/>
+<rect x="38" y="34" width="15" height="6" fill="#b9c9e0"/><text x="62" y="42" fill="#b9c9e0" font-family="monospace" font-size="15" letter-spacing="2">ZONFRIQ / PROYECTOS</text>
+<text x="33" y="129" fill="#f5f3f6" font-family="Arial, sans-serif" font-weight="800" letter-spacing="-3" font-size="72">JARVIS</text>
+<path d="M37 150h77" stroke="#b9c9e0" stroke-width="2"/><text x="38" y="181" fill="#e4dce9" font-family="monospace" font-size="18">Tu escritorio en un gesto</text>
+<path d="M661 119h27l14-30 18 63 21-85 16 76 16-36 14 12h50" fill="none" stroke="#b9c9e0" stroke-width="5" stroke-linejoin="round"/><path d="M677 164h145M677 69h145" stroke="#77727e" stroke-width="1"/><text x="821" y="194" fill="#b9c9e0" font-family="monospace" font-size="13">02</text></svg>
