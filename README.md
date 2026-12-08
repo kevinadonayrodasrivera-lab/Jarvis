@@ -53,7 +53,3 @@ Las posiciones son `full`, `left` y `right`; la capa puede ser normal, superior 
 Para disparadores separados, consultá [`clap-trigger.py`](./clap-trigger.py) y [`voice-trigger.py`](./voice-trigger.py). Hay alternativas de automatización en [PowerShell](./workspace-launcher.ps1) y [AutoHotkey](./workspace-hotkey.ahk).
 
 </details>
-
-## Licencia
-
-El README original indicaba MIT. No hay un archivo `LICENSE` independiente en este repositorio.
