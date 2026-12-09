@@ -13,7 +13,7 @@
       "aplikacje": [
         {
           "nazwa": "Spotify",
-          "exe": "Spotify.exe",
+          "exe": "%APPDATA%\\Spotify\\Spotify.exe",
           "argumenty": "spotify:track:08mG3Y1vljYA6bvDt4Wqkj",
           "ekran": 1,
           "polowa": "",

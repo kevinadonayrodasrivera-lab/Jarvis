@@ -483,7 +483,7 @@ def _launch_process(exe, args_str, name):
 def launch_app(app):
     """Launch a single app and position its window according to config."""
     name = app.get("nazwa", "app")
-    exe = app.get("exe", "")
+    exe = os.path.expandvars(app.get("exe", ""))
     args_str = app.get("argumenty", "").strip()
     ekran = app.get("ekran", 0)
     polowa = app.get("polowa", "")
@@ -963,6 +963,24 @@ def _fix_vosk_dll():
     except Exception as e:
         meter_print(f"  ! Fix vosk DLL: {e}")
 
+def _extract_vosk_archive(archive, destination, model_name):
+    import stat
+    from pathlib import PurePosixPath
+
+    for member in archive.infolist():
+        name = member.filename
+        path = PurePosixPath(name)
+        if (
+            not path.parts or path.parts[0] != model_name or path.is_absolute()
+            or ".." in path.parts or "\\" in name or ":" in name
+            or stat.S_ISLNK(member.external_attr >> 16)
+        ):
+            raise ValueError("Unexpected file in speech model archive")
+    if archive.testzip() is not None:
+        raise ValueError("Corrupt speech model archive")
+    archive.extractall(destination)
+
+
 def get_vosk_model(lang):
     """Download and load Vosk model for given language."""
     if lang not in VOSK_MODELS:
@@ -974,12 +992,20 @@ def get_vosk_model(lang):
         zip_path = model_dir + ".zip"
         meter_print(f"  Downloading speech model ({lang}, ~50MB)...")
         os.makedirs(os.path.dirname(model_dir), exist_ok=True)
-        import urllib.request, zipfile
-        urllib.request.urlretrieve(url, zip_path)
-        with zipfile.ZipFile(zip_path, 'r') as z:
-            z.extractall(os.path.dirname(model_dir))
-        try: os.remove(zip_path)
-        except: pass
+        import tempfile, urllib.request, zipfile
+        try:
+            urllib.request.urlretrieve(url, zip_path)
+            with tempfile.TemporaryDirectory(dir=os.path.dirname(model_dir)) as staging:
+                with zipfile.ZipFile(zip_path, 'r') as z:
+                    _extract_vosk_archive(z, staging, model_name)
+                staged_model = os.path.join(staging, model_name)
+                if not os.path.isdir(staged_model):
+                    raise ValueError("Missing speech model folder")
+                if not os.path.isdir(model_dir):
+                    os.replace(staged_model, model_dir)
+        finally:
+            try: os.remove(zip_path)
+            except OSError: pass
         meter_print(f"  Speech model ({lang}) downloaded.")
     _fix_vosk_dll()
     meter_print(f"  Loading speech model ({lang})...")
